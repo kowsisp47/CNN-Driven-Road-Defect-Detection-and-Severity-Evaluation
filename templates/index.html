@@ -1,0 +1,536 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadInsight AI - CNN Detection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+
+    <body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">
+            <img src="{{ url_for('static', filename='images/mylogo.jpeg') }}">
+
+            <!-- RoadInsight <span class="ai">AI</span> -->
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ai-engine">AI Engine</a></li>
+            <li class="nav-item"><a class="nav-link" href="#scan-road">Scan Road</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero">
+    <div class="container hero-content">
+        <h1>Smart Road Surface Defect Detection</h1>
+        <a href="#scan-road" class="btn-custom">Scan Road</a>
+    </div>
+    </section>
+
+    <!-- ================= OVERVIEW ================= -->
+    <section id="overview" class="overview-section">
+    <div class="container">
+        <div class="text-center mb-5">
+        <h2 class="section-title">Project Overview</h2>
+        <p class="section-subtitle">Intelligent Monitoring Using Deep Learning</p>
+        </div>
+
+        <div class="row g-4">
+        <div class="col-md-6">
+            <div class="overview-card" data-delay="0.3s">
+            <h4>Problem Statement</h4>
+            <p>Manual road inspection is time-consuming and inefficient. Undetected road damage increases accident risks.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="overview-card" data-delay="0.6s">
+            <h4>Project Objective</h4>
+            <p>Develop a CNN-based system to automatically detect cracks and potholes and classify severity levels.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="overview-card" data-delay="0.9s">
+            <h4>Why AI?</h4>
+            <p>
+                AI automatically extracts road surface features to detect cracks and potholes with high accuracy, enabling scalable and efficient infrastructure monitoring.
+                </p>      
+                </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="overview-card" data-delay="0.12s">
+            <h4>Key Features</h4>
+            <ul>
+                <li>Crack & Pothole Detection</li>
+                <li>Severity Classification</li>
+                <li>Confidence Score Output</li>
+                <li>Automated Image Processing</li>
+            </ul>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <section id="ai-engine" class="ai-engine-section">
+    <div class="container">
+        <div class="text-center mb-5">
+        <h2 class="section-title">AI Engine</h2>
+        <p class="section-subtitle">Advanced CNN-Based Processing Pipeline</p>
+        </div>
+
+        <div class="row g-4">
+        
+        <div class="col-md-4">
+            <div class="ai-box">
+            <div class="ai-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h4>Model Architecture</h4>
+            <p>
+                Custom Convolutional Neural Network (CNN) designed to detect cracks and potholes using deep 
+                feature learning and classification layers.
+            </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ai-box">
+            <div class="ai-icon">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <h4>Feature Extraction</h4>
+            <p>
+                Automatic extraction of spatial features using convolution and pooling layers to identify 
+                surface irregularities and texture variations.
+            </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ai-box">
+            <div class="ai-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h4>Severity Classification</h4>
+            <p>
+                Detected defects are classified into Low, Medium, and High severity levels based on prediction
+                confidence and damage intensity.
+            </p>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    <div class="pipeline-container mt-5" id="pipeline">
+
+    <div class="pipeline-step step-1">
+        <div class="step-circle">
+        <i class="fas fa-image"></i>
+        </div>
+        <p>Input Image</p>
+    </div>
+
+    <div class="pipeline-line line-1"></div>
+
+    <div class="pipeline-step step-2">
+        <div class="step-circle">
+        <i class="fas fa-sliders-h"></i>
+        </div>
+        <p>Preprocessing</p>
+    </div>
+
+    <div class="pipeline-line line-2"></div>
+
+    <div class="pipeline-step step-3">
+        <div class="step-circle">
+        <i class="fas fa-brain"></i>
+        </div>
+        <p>CNN Model</p>
+    </div>
+
+    <div class="pipeline-line line-3"></div>
+
+    <div class="pipeline-step step-4">
+        <div class="step-circle">
+        <i class="fas fa-search"></i>
+        </div>
+        <p>Defect Detection</p>
+    </div>
+
+    <div class="pipeline-line line-4"></div>
+
+    <div class="pipeline-step step-5">
+        <div class="step-circle">
+        <i class="fas fa-chart-line"></i>
+        </div>
+        <p>Severity Output</p>
+    </div>
+
+    </div>
+    </section>
+
+    <!-- ================= SCAN ROAD ================= -->
+    <section id="scan-road" class="scan-section">
+        <div class="container text-center">
+            <h2 class="section-title">Scan Road Surface</h2>
+            <p class="section-subtitle">Upload road image to detect cracks & severity level</p>
+
+            <div class="scan-box mt-5">
+
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+                
+                <label for="imageUpload" class="upload-area">
+                    <div id="uploadText">
+                        <i class="fas fa-cloud-upload-alt"></i> Click to Upload Road Image
+                    </div>
+                    <img id="previewImage" src="" alt="Preview">
+                </label>
+                
+                <button class="btn-analyze mt-4" onclick="analyzeImage()">
+                    Analyze Image
+                </button>
+
+                <div id="resultBox" class="result-box mt-4">
+                    <h4 id="resultText"></h4>
+                    <p id="severityText"></p>
+                    <p id="damageText"></p>   <!-- ✅ ADD THIS LINE -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p class="contact-subtitle">
+        Have questions about Smart Road Surface Defect Detection? Get in touch.
+    </p>
+
+    <div class="contact-container">
+
+        <!-- LEFT SIDE (OUTSIDE FORM) -->
+        <div class="contact-info">
+
+            <p><i class="fas fa-envelope"></i> 
+            <strong>Email:</strong>
+            <span>roadinsightai@gmail.com</span></p>
+
+            <p><i class="fas fa-phone"></i>
+            <strong>Phone:</strong>
+            <span>+91 9876543210</span> </p>
+
+            <p><i class="fas fa-map-marker-alt"></i>
+            <strong>Location:</strong> <span>Tamil Nadu, India</span></p>
+
+        </div>
+
+        <!-- RIGHT SIDE (FORM) -->
+        <form class="contact-form">
+            <input type="text" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone Number" required>
+            <textarea placeholder="Your Message" rows="4" required></textarea>
+        </form>
+        
+        </div>
+    <button class="send-btn">Send Message</button>
+    </section>
+    <!-- ================= FAQ SECTION ================= -->
+    <section class="faq-section">
+
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <p class="faq-subtitle">
+    Learn more about how RoadInsight AI detects and analyzes road surface defects.
+    </p>
+
+    <div class="faq-container">
+
+    <div class="faq-item">
+    <div class="faq-question">
+    What is RoadInsight AI?
+    <span class="arrow">+</span>
+    </div>
+    <div class="faq-answer">
+    RoadInsight AI is a CNN-based system designed to detect road surface defects such as cracks and potholes using image analysis.
+    </div>
+    </div>
+
+    <div class="faq-item">
+    <div class="faq-question">
+    How does the system detect defects?
+    <span class="arrow">+</span>
+    </div>
+    <div class="faq-answer">
+    The system uses a Convolutional Neural Network (CNN) model trained on road surface images to automatically identify and classify defects.
+    </div>
+    </div>
+
+    <div class="faq-item">
+    <div class="faq-question">
+    What types of defects can be detected?
+    <span class="arrow">+</span>
+    </div>
+    <div class="faq-answer">
+    RoadInsight AI can detect cracks, potholes, and other surface damages that may affect road quality and safety.
+    </div>
+    </div>
+
+    <div class="faq-item">
+    <div class="faq-question">
+    What image formats are supported?
+    <span class="arrow">+</span>
+    </div>
+    <div class="faq-answer">
+    The system supports common image formats such as JPG, PNG, and JPEG for road surface analysis.
+    </div>
+    </div>
+
+    </div>
+    </section>
+    <footer class="footer">
+
+    <div class="footer-container">
+    
+    <div class="footer-about">
+    <h3 class="footer-logo">
+    <img src="{{ url_for('static', filename='images/mylogo.jpeg') }}">
+    </h3>
+    
+    <p>
+    A CNN-based road surface defect detection system that helps
+    identify cracks and potholes using intelligent image analysis.
+    </p>
+    </div>
+    
+    
+    <div class="footer-links">
+    <h4>Quick Links</h4>
+    <a href="#home">Home</a>
+    <a href="#overview">Overview</a>
+    <a href="#ai-engine">AI Engine</a>
+    <a href="#scan-road">Scan Road</a>
+    <a href="#contact">Contact</a>
+    </div>
+    
+    
+    <div class="footer-contact">
+    <h4>Contact</h4>
+    <p>Email: roadinsightai@gmail.com</p>
+    <p>Support: kowsalyapalani@gmail.com</p>
+    <p>Location: Tamil Nadu, India</p>
+    </div>
+    
+    
+    <div class="footer-follow">
+    <h4>Follow</h4>
+    <a href="https://github.com/kowsisp47" target="_blank">
+        <i class="fab fa-github"></i> GitHub</a>
+    <a href="https://linkedin.com/in/kowsalya-73663a3b7" target="_blank">
+        <i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="mailto:roadinsightai@gmail.com">
+        <i class="fab fa-envelope"></i> GitHubEmail</a>
+    </div>
+    
+    </div>
+    
+    
+    <div class="footer-bottom">
+    © 2026 RoadInsight AI | Designed and Develped by Kowsalya
+    </div>
+    
+    </footer>
+    <script>
+
+    const overviewCards = document.querySelectorAll(".overview-card");
+
+    window.addEventListener("scroll", () => {
+
+        const triggerPoint = window.innerHeight * 0.8;
+
+        overviewCards.forEach((card, index) => {
+
+            const cardTop = card.getBoundingClientRect().top;
+
+            if (cardTop < triggerPoint) {
+
+                setTimeout(() => {
+                    card.classList.add("show");
+                }, index * 300);
+
+            } else {
+                // 🔥 THIS IS THE KEY FOR REPEAT
+                card.classList.remove("show");
+            }
+
+        });
+
+    });
+
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const pipeline = document.getElementById("pipeline");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    pipeline.classList.add("active");
+                } else {
+                    pipeline.classList.remove("active");
+                }
+            });
+        }, { threshold: 0.4 });
+
+        observer.observe(pipeline);
+    });
+    // scanroad
+    const uploadInput = document.getElementById("imageUpload");
+    const previewImage = document.getElementById("previewImage");
+    const uploadText = document.getElementById("uploadText");
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const severityText = document.getElementById("severityText");
+    const damageText = document.getElementById("damageText");
+
+    uploadInput.addEventListener("change", function() {
+        const file = this.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewImage.style.display = "block";
+                uploadText.style.display = "none";
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // ✅ RESET OLD RESULT
+        resultBox.style.display = "none";
+    });
+    function analyzeImage() {
+        const fileInput = document.getElementById("imageUpload");
+        const file = fileInput.files[0];
+
+        if (!file) {
+            alert("Please upload an image first!");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        resultBox.style.display = "block";
+        resultText.innerHTML = "";
+        severityText.innerHTML = "";
+        damageText.innerHTML = "";
+
+        const steps = [
+            "📷 Image Processing...",   
+            "🧹 Preprocessing Image Data...",
+            "🔍 Detecting Road Defects...",
+            "🧠 Extracting CNN Features...",
+            "📊 Classifying Severity Level...",
+            "✅ Generating Final Result..."
+        ];
+
+        let i = 0;
+        resultText.innerHTML = steps[i];
+        severityText.innerHTML = "";
+
+        const interval = setInterval(() => {
+            i++;
+
+            if (i < steps.length) {
+                resultText.innerHTML = steps[i];
+            } else {
+                clearInterval(interval);
+
+                // 🔥 AFTER STEPS → CALL REAL AI
+                fetch("http://127.0.0.1:5000/predict", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Server error");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    resultText.innerHTML = `🔍 Type: ${data.type}`;
+                    severityText.innerHTML = `📊 Severity: ${data.severity}`;
+                    damageText.innerHTML = `⚠️ Damage: ${data.damage.toFixed(2)}%`;
+                    previewImage.style.opacity = 0;
+
+                    setTimeout(() => {
+                        previewImage.src = data.image + "?t=" + new Date().getTime();
+                        previewImage.style.opacity = 1;
+                    }, 200);
+                                        
+                })
+                .catch(error => {
+                    console.error("ERROR:", error);
+                    resultText.innerHTML = "Error processing image ❌";
+                    severityText.innerHTML = "";
+                    damageText.innerHTML = "";
+                });
+            }
+        }, 800);
+    } 
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+
+            faqItems.forEach(otherItem => {
+
+                if(otherItem !== item){
+                    otherItem.classList.remove("active");
+                    otherItem.querySelector(".arrow").textContent = "+";
+                }
+
+            });
+
+            item.classList.toggle("active");
+
+            const icon = item.querySelector(".arrow");
+
+            if(item.classList.contains("active")){
+                icon.textContent = "-";
+            } else {
+                icon.textContent = "+";
+            }
+
+        });
+
+    });
+
+    </script>
+    </body>
+    </html>
